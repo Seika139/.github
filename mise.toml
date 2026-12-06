@@ -1,6 +1,6 @@
 [tools]
 dotenvx = "latest"
-terraform = "1.17.2"
+terraform = "1.17.3"
 
 [tasks.init]
 description = "Terraform と開発環境を初期化する"
