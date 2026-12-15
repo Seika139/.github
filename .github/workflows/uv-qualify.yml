@@ -7,9 +7,10 @@ name: Qualify Code
   workflow_call:
     inputs:
       python-version:
-        required: true
+        description: "未指定なら setup-uv が .python-version / pyproject.toml から決める。"
+        required: false
         type: string
-        default: "3.13"
+        default: ""
       dotenvx-env-file:
         description: "dotenvx で扱う環境変数ファイル（未指定/存在しない場合はスキップ）"
         required: false
@@ -163,7 +164,7 @@ jobs:
         uses: astral-sh/setup-uv@v7
         with:
           version: "0.9.26"
-          python-version: ${{ inputs.python-version || '3.13' }}
+          python-version: ${{ inputs.python-version }}
 
       - name: Sync dependencies
         if: steps.changed-files.outputs.any_changed == 'true'
@@ -230,7 +231,7 @@ jobs:
         uses: astral-sh/setup-uv@v7
         with:
           version: "0.9.26"
-          python-version: ${{ inputs.python-version || '3.13' }}
+          python-version: ${{ inputs.python-version }}
 
       - name: Sync dependencies
         run: uv sync --frozen --all-extras
@@ -315,7 +316,7 @@ jobs:
         uses: astral-sh/setup-uv@v7
         with:
           version: "0.9.26"
-          python-version: ${{ inputs.python-version || '3.13' }}
+          python-version: ${{ inputs.python-version }}
 
       - name: Sync dependencies
         run: uv sync --frozen --all-extras
