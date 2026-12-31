@@ -30,9 +30,9 @@ ignore = [
   # D系(Docstring)のポリシーは外部公開する部分は unignore していきたい
   "undocumented-public-module", # パブリックモジュールの docstring がない
   "undocumented-public-function", # パブリック関数の docstring がない
-  "incorrect-blank-line-before-class", # D211 と競合するため無効化
-  "multi-line-summary-second-line", # D212 と競合するため無効化
-  "missing-terminal-punctuation", # Docstring の最初の文がピリオドで終わっていない（日本語では意味がないため無効化）
+  "incorrect-blank-line-before-class-docstring", # D211 と競合するため無効化
+  "multiline-docstring-summary-on-first-line", # D212 と競合するため無効化
+  "docstring-summary-without-terminal-punctuation", # Docstring の最初の文がピリオドで終わっていない（日本語では意味がないため無効化）
   "print", # print 文の使用を禁止
 ]
 
